@@ -19,6 +19,13 @@ DEBUG = config('DEBUG', default=True, cast=bool)
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='*',
                        cast=lambda v: [s.strip() for s in v.split(',')])
 
+# JSON API (/api/) used by local tools such as the recon report. See apps/core/api.py.
+# If set, callers must send it in the X-API-Key header.
+GIT_GUD_API_KEY = config('GIT_GUD_API_KEY', default='')
+# Browser origins allowed to call the API (scheme://host, any port). "null" is a local file:// page.
+API_ALLOWED_ORIGINS = config('API_ALLOWED_ORIGINS', default='null,http://localhost,http://127.0.0.1',
+                             cast=lambda v: [s.strip() for s in v.split(',') if s.strip()])
+
 # Application definition
 DJANGO_APPS = [
     'django.contrib.admin',
